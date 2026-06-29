@@ -1,0 +1,31 @@
+<nav class="bg-white border-b px-6 py-4 flex justify-between items-center sticky top-0 z-50 shadow-sm">
+  <!-- Logo -->
+  <h1 class="font-bold text-2xl text-indigo-600 tracking-wide">Altivox System</h1>
+
+  <!-- Menu Desktop -->
+  <div class="hidden md:flex gap-8 text-sm font-medium text-gray-600">
+    <a routerLink="/" class="hover:text-indigo-600 transition">Accueil</a>
+    <a routerLink="/apropo" class="hover:text-indigo-600 transition">Nos services</a>
+    <a routerLink="/services" class="hover:text-indigo-600 transition">A propos</a>
+    <a routerLink="/contact" class="hover:text-indigo-600 transition">Contact</a>
+  </div>
+
+  <!-- Menu Mobile (Hamburger) -->
+  <button class="md:hidden text-gray-600 focus:outline-none" id="menu-btn">
+    <!-- Icône hamburger -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+      viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+        d="M4 6h16M4 12h16M4 18h16" />
+    </svg>
+  </button>
+</nav>
+
+<!-- Menu Mobile déroulant -->
+<div id="mobile-menu" class="hidden md:hidden flex flex-col gap-4 px-6 py-4 bg-white border-b text-gray-600 text-sm font-medium">
+  <a routerLink="/" class="hover:text-indigo-600 transition">Accueil</a>
+  <a routerLink="/apropo" class="hover:text-indigo-600 transition">Nos services</a>
+  <a routerLink="/contact" class="hover:text-indigo-600 transition">Contact</a>
+</div>
+
+<router-outlet></router-outlet>
