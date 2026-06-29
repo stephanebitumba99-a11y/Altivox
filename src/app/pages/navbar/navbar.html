@@ -1,31 +1,81 @@
-<nav class="bg-white border-b px-6 py-4 flex justify-between items-center sticky top-0 z-50 shadow-sm">
-  <!-- Logo -->
-  <h1 class="font-bold text-2xl text-indigo-600 tracking-wide">Altivox System</h1>
+<nav class="sticky top-0 z-50 border-b border-gray-100 bg-white/80 backdrop-blur-md shadow-sm">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      
+      <div class="flex-shrink-0">
+        <a routerLink="/" class="text-xl sm:text-2xl font-extrabold text-indigo-600 tracking-tight hover:opacity-90 transition-opacity">
+          Altivox System
+        </a>
+      </div>
 
-  <!-- Menu Desktop -->
-  <div class="hidden md:flex gap-8 text-sm font-medium text-gray-600">
-    <a routerLink="/" class="hover:text-indigo-600 transition">Accueil</a>
-    <a routerLink="/apropo" class="hover:text-indigo-600 transition">Nos services</a>
-    <a routerLink="/services" class="hover:text-indigo-600 transition">A propos</a>
-    <a routerLink="/contact" class="hover:text-indigo-600 transition">Contact</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
+        <a routerLink="/" class="hover:text-indigo-600 transition-colors duration-200">Accueil</a>
+        <a routerLink="/services" class="hover:text-indigo-600 transition-colors duration-200">Nos services</a>
+        <a routerLink="/apropo" class="hover:text-indigo-600 transition-colors duration-200">À propos</a>
+        <a routerLink="/contact" class="px-4 py-2 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all duration-200 shadow-sm hover:shadow shadow-indigo-100">
+          Contact
+        </a>
+      </div>
+
+      <div class="flex md:hidden">
+        <button type="button" class="inline-flex items-center justify-center p-2 text-gray-500 hover:bg-gray-50 hover:text-gray-600 rounded-xl focus:outline-none transition-colors" id="menu-btn" aria-label="Toggle Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 transition-transform duration-200" id="menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
   </div>
 
-  <!-- Menu Mobile (Hamburger) -->
-  <button class="md:hidden text-gray-600 focus:outline-none" id="menu-btn">
-    <!-- Icône hamburger -->
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
-      viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M4 6h16M4 12h16M4 18h16" />
-    </svg>
-  </button>
+  <div id="mobile-menu" class="hidden md:hidden border-b border-gray-100 bg-white shadow-xl animate-fadeIn text-gray-700 text-base font-semibold">
+    <div class="space-y-1 px-4 py-4">
+      <a routerLink="/" class="block py-2.5 px-3 hover:bg-indigo-50/50 rounded-xl hover:text-indigo-600 transition-colors">Accueil</a>
+      <a routerLink="/services" class="block py-2.5 px-3 hover:bg-indigo-50/50 rounded-xl hover:text-indigo-600 transition-colors">Nos services</a>
+      <a routerLink="/apropo" class="block py-2.5 px-3 hover:bg-indigo-50/50 rounded-xl hover:text-indigo-600 transition-colors">À propos</a>
+      <div class="pt-3 px-3">
+        <a routerLink="/contact" class="block text-center py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all font-medium shadow-md">
+          Contact
+        </a>
+      </div>
+    </div>
+  </div>
 </nav>
 
-<!-- Menu Mobile déroulant -->
-<div id="mobile-menu" class="hidden md:hidden flex flex-col gap-4 px-6 py-4 bg-white border-b text-gray-600 text-sm font-medium">
-  <a routerLink="/" class="hover:text-indigo-600 transition">Accueil</a>
-  <a routerLink="/apropo" class="hover:text-indigo-600 transition">Nos services</a>
-  <a routerLink="/contact" class="hover:text-indigo-600 transition">Contact</a>
-</div>
+<script>
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+
+  menuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    
+    if (!isHidden) {
+      // Icône Fermer (X)
+      menuIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />`;
+    } else {
+      // Icône Hamburger
+      menuIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />`;
+    }
+  });
+
+  // Fermeture automatique au clic sur un lien
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />`;
+    });
+  });
+</script>
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+</style>
 
 <router-outlet></router-outlet>

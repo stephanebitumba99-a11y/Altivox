@@ -1,114 +1,106 @@
-<section class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 px-4 sm:px-6 py-16 sm:py-24">
+<section class="bg-gradient-to-br from-gray-50 to-gray-100 px-4 sm:px-6 py-12 sm:py-24 font-sans">
 
-  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
+  <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-stretch">
 
-  
-    <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-10">
+    <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-10 border border-gray-100">
 
       <div class="mb-8">
-        <h2 class="text-2xl sm:text-3xl font-semibold">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
           Parlons de votre projet
         </h2>
         <p class="text-gray-500 mt-2 text-sm sm:text-base">
-          Remplissez le formulaire et nous vous répondrons rapidement.
+          Remplissez le formulaire et notre équipe vous répondra rapidement.
         </p>
       </div>
 
-      <form class="space-y-5">
+      <form class="space-y-5" onsubmit="event.preventDefault();">
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-
           <div>
-            <label class="text-sm text-gray-600">Nom</label>
+            <label class="block text-sm font-medium text-gray-700">Nom</label>
             <input
               type="text"
               placeholder="Votre nom"
-              class="mt-1 w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-black focus:outline-none transition"
+              class="mt-1.5 w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 focus:outline-none transition bg-gray-50/50 text-sm sm:text-base"
             />
           </div>
 
           <div>
-            <label class="text-sm text-gray-600">Téléphone</label>
+            <label class="block text-sm font-medium text-gray-700">Téléphone</label>
             <input
               type="text"
               placeholder="+243 ..."
-              class="mt-1 w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-black focus:outline-none transition"
+              class="mt-1.5 w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 focus:outline-none transition bg-gray-50/50 text-sm sm:text-base"
             />
           </div>
-
         </div>
 
         <div>
-          <label class="text-sm text-gray-600">Email</label>
+          <label class="block text-sm font-medium text-gray-700">Email</label>
           <input
             type="email"
             placeholder="exemple@email.com"
-            class="mt-1 w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-black focus:outline-none transition"
+            class="mt-1.5 w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 focus:outline-none transition bg-gray-50/50 text-sm sm:text-base"
           />
         </div>
 
         <div>
-          <label class="text-sm text-gray-600">Message</label>
+          <label class="block text-sm font-medium text-gray-700">Message</label>
           <textarea
             rows="5"
-            placeholder="Décrivez votre projet..."
-            class="mt-1 w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-black focus:outline-none transition resize-none"
+            placeholder="Décrivez votre projet en quelques lignes..."
+            class="mt-1.5 w-full p-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-600 focus:border-indigo-600 focus:outline-none transition bg-gray-50/50 resize-none text-sm sm:text-base"
           ></textarea>
         </div>
 
         <button
-          class="w-full bg-black text-white py-3 rounded-xl font-medium hover:bg-gray-800 transition hover:scale-[1.02] duration-300">
+          class="w-full bg-indigo-600 text-white py-3.5 rounded-xl font-semibold shadow-md shadow-indigo-100 hover:bg-indigo-700 transition hover:scale-[1.01] active:scale-[0.99] duration-200 text-sm sm:text-base">
           Envoyer le message
         </button>
 
       </form>
     </div>
 
+    <div class="relative bg-gray-900 text-white rounded-2xl p-6 sm:p-10 overflow-hidden flex flex-col justify-between min-h-[320px] lg:min-h-full">
 
-    <div class="relative bg-black text-white rounded-2xl p-6 sm:p-10 overflow-hidden flex flex-col justify-between">
+      <div class="absolute -top-20 -right-20 w-72 h-72 bg-indigo-600 rounded-full blur-3xl opacity-20 pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-purple-600 rounded-full blur-3xl opacity-10 pointer-events-none"></div>
 
-   
-      <div class="absolute -top-20 -right-20 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
-
-      <div>
-
-        <h3 class="text-2xl sm:text-3xl font-semibold mb-4">
+      <div class="relative z-10">
+        <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">
           Contact direct
         </h3>
 
-        <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+        <p class="text-gray-300 leading-relaxed text-sm sm:text-base max-w-md">
           Nous sommes disponibles pour vous accompagner dans tous vos projets digitaux.
           Chaque demande reçoit une réponse rapide et personnalisée.
         </p>
 
-        <div class="mt-8 space-y-5">
-
+        <div class="mt-8 space-y-6">
           <div>
-            <p class="text-gray-400 text-sm">Téléphone</p>
-            <p class="text-lg font-semibold tracking-wide">(243) 823 393 242</p>
+            <p class="text-indigo-400 text-xs font-bold uppercase tracking-wider">Téléphone</p>
+            <p class="text-lg sm:text-xl font-semibold tracking-wide mt-1 text-gray-100 hover:text-white transition">
+              <a href="tel:+243823393242">+243 823 393 242</a>
+            </p>
           </div>
 
           <div>
-            <p class="text-gray-400 text-sm">Email</p>
-            <p class="text-base">stephanebitumba99@laixium.com</p>
+            <p class="text-indigo-400 text-xs font-bold uppercase tracking-wider">Email</p>
+            <p class="text-base sm:text-lg font-medium mt-1 text-gray-100 hover:text-white transition break-all">
+              <a href="mailto:stephanebitumba99@laixium.com">stephanebitumba99@laixium.com</a>
+            </p>
           </div>
-
         </div>
-
       </div>
 
-
-<div class="mt-10 border border-white/20 rounded-xl p-4">
-  <p class="text-sm text-gray-300 flex items-center gap-2">
-    
-    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-        d="M13 16h-1v-4h-1m2-4h.01M12 18h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/>
-    </svg>
-
-    Réponse rapide garantie sous 24h
-  </p>
-</div>
+      <div class="relative z-10 mt-10 lg:mt-0 border border-white/10 bg-white/5 rounded-xl p-4 backdrop-blur-sm">
+        <p class="text-sm text-gray-300 flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-indigo-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m2-4h.01M12 18h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/>
+          </svg>
+          <span class="font-medium">Réponse rapide garantie sous 24h</span>
+        </p>
+      </div>
 
     </div>
 

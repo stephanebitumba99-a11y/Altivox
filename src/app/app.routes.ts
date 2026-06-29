@@ -3,6 +3,7 @@ import { Accueil } from './pages/accueil/accueil';
 import { Apropos } from './pages/apropos/apropos';
 import { Contact } from './pages/contact/contact';
 import { Navbar } from './pages/navbar/navbar';
+import { Services } from './pages/services/services';
 
 export const routes: Routes = [
     { 
@@ -17,6 +18,9 @@ export const routes: Routes = [
             },
             { 
                 path: 'contact', component: Contact 
+            },
+            {
+                path: 'services', component: Services
             },
 
         ]
